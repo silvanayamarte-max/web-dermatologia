@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Cynthia González | Medicina Estética y Dermatología</title>
+  <meta name="description" content="Medicina estética y dermatología de vanguardia en Buenos Aires. Tratamientos personalizados con rigor clínico y visión artística." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" rel="stylesheet" />
+
+  <!-- Styles (compiled from styles.scss) -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Inline critical calendar styles -->
+  <style>
+    /* ---- CALENDAR ---- */
+    .calendar { font-family: var(--font-sans); }
+    .calendar__header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .calendar__month {
+      font-family: var(--font-serif); font-size: 18px;
+      color: var(--color-on-surface);
+    }
+    .calendar__nav {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--color-surface-container);
+      color: var(--color-on-surface); font-size: 20px;
+      cursor: pointer; border: 1px solid var(--color-outline-variant);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .calendar__nav:hover { background: var(--color-secondary-container); }
+    .calendar__grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    }
+    .calendar__day-name {
+      text-align: center; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--color-on-surface-variant); padding: 8px 0;
+    }
+    .calendar__day {
+      aspect-ratio: 1; display: flex; align-items: center;
+      justify-content: center; font-size: 13px; border-radius: 50%;
+      cursor: default; transition: all 0.2s;
+    }
+    .calendar__day--available {
+      cursor: pointer; color: var(--color-on-surface);
+    }
+    .calendar__day--available:hover {
+      background: var(--color-secondary-container);
+      color: var(--color-primary);
+    }
+    .calendar__day--selected {
+      background: var(--color-primary-container) !important;
+      color: white; font-weight: 600;
+    }
+    .calendar__day--unavail {
+      color: var(--color-outline-variant); font-size: 12px;
+    }
+    .calendar__day--today {
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary); font-weight: 600;
+    }
+    .calendar__times { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--color-outline-variant); }
+    .calendar__times-title {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--color-on-surface-variant);
+      margin-bottom: 12px;
+    }
+    .calendar__times-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .calendar__slot {
+      padding: 8px 4px; text-align: center; font-size: 13px;
+      font-family: var(--font-sans); border-radius: 6px;
+      cursor: pointer; border: 1px solid var(--color-outline-variant);
+      transition: all 0.2s; background: transparent;
+      color: var(--color-on-surface);
+    }
+    .calendar__slot--free:hover {
+      background: var(--color-secondary-container);
+      border-color: var(--color-primary-container);
+      color: var(--color-primary);
+    }
+    .calendar__slot--selected {
+      background: var(--color-primary-container) !important;
+      border-color: var(--color-primary-container) !important;
+      color: white !important; font-weight: 600;
+    }
+    .calendar__slot--taken {
+      color: var(--color-outline-variant); cursor: not-allowed;
+      text-decoration: line-through; background: var(--color-surface-container);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================================================
+       NAVIGATION
+  ======================================================== -->
+  <nav class="nav" role="navigation" aria-label="Navegación principal">
+    <div class="nav__inner">
+
+      <!-- Brand -->
+      <div class="nav__brand" data-page="inicio" aria-label="Ir al inicio">
+        Dra. Cynthia González
+      </div>
+
+      <!-- Desktop Links -->
+      <div class="nav__links">
+        <a data-page="inicio"    class="active" href="#inicio">Inicio</a>
+        <a data-page="sobre-mi"  href="#sobre-mi">Sobre Mí</a>
+        <a data-page="servicios" href="#servicios">Servicios</a>
+        <a data-page="turnos"    href="#turnos">Turnos</a>
+        <a data-page="contacto"  href="#contacto">Contacto</a>
+      </div>
+
+      <!-- CTA -->
+      <button class="nav__cta" data-cta="turnos" aria-label="Agendar cita">
+        Agendar Cita
+      </button>
+
+      <!-- Hamburger -->
+      <div class="nav__hamburger" id="hamburger" aria-label="Menú" role="button" tabindex="0" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Menú móvil">
+    <a data-page="inicio">Inicio</a>
+    <a data-page="sobre-mi">Sobre Mí</a>
+    <a data-page="servicios">Servicios</a>
+    <a data-page="turnos">Turnos</a>
+    <a data-page="contacto">Contacto</a>
+    <a class="mobile-menu__cta" data-cta="turnos">Agendar Cita</a>
+  </div>
+
+
+  <!-- ========================================================
+       PAGE: INICIO
+  ======================================================== -->
+  <div class="page active" data-page-id="inicio">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__deco" aria-hidden="true"></div>
+      <div class="hero__inner">
+
+        <!-- Content -->
+        <div class="hero__content">
+          <span class="hero__eyebrow">Medicina Estética de Vanguardia</span>
+          <h1 class="hero__title">
+            Realzamos tu belleza natural con
+            <em>precisión clínica</em> y arte.
+          </h1>
+          <p class="hero__subtitle">
+            Un espacio dedicado al cuidado integral de tu piel, donde la ciencia
+            se encuentra con la armonía facial para resultados auténticos y duraderos.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" data-cta="turnos">
+              <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+              Agendar Turno
+            </button>
+            <button class="btn btn--ghost" data-page="servicios">
+              Ver Tratamientos
+            </button>
+          </div>
+        </div>
+
+        <!-- Media -->
+        <div class="hero__media">
+          <div class="hero__img-wrap">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOsgYgwF6Wm2S3-7aYRtNTlWPer0GN7KywAUKSNbcgtiow-MGVWMet9AkmL27PKQAxlIDP_8Z9STYP_BYzN1MendewfRMsY16WrPQVdmvLkMMk7VlVt4jpxcXwIVX8txwHTD3Dioo2f4IfCVVPTwj7ur1Yb8dyU2ZlL0ZKU73QNqo54NlRua0BrJwfS1KbVZhAljgVV_aNLUrcIyDiNFysIiwBiv0xPqSILjA3YachnvkuMo1aTtmLiMiNN1OhdJT_XNA1SR5wInRc"
+              alt="Dra. Cynthia González — Médica Especialista en Dermatología y Medicina Estética"
+              loading="eager"
+            />
+          </div>
+          <div class="hero__quote-card">
+            <p>"La piel es el reflejo de nuestra historia."</p>
+            <cite>— Dra. Cynthia González</cite>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Featured Services -->
+    <section class="featured">
+      <div class="featured__inner">
+        <div class="featured__header">
+          <h2>Tratamientos Destacados</h2>
+        </div>
+        <div class="featured__grid">
+
+          <div class="featured__card">
+            <div class="featured__icon">
+              <span class="material-symbols-outlined">face_5</span>
+            </div>
+            <h3 class="featured__card-title">Dermatología Clínica</h3>
+            <p class="featured__card-body">
+              Diagnóstico y tratamiento de patologías cutáneas con enfoque preventivo y terapéutico avanzado.
+            </p>
+            <button class="featured__arrow" data-page="servicios">
+              DESCUBRIR <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+
+          <div class="featured__card featured__card--accent">
+            <div class="featured__icon">
+              <span class="material-symbols-outlined">spa</span>
+            </div>
+            <h3 class="featured__card-title">Estética Facial</h3>
+            <p class="featured__card-body">
+              Armonización, rellenos de ácido hialurónico y toxina botulínica para una apariencia descansada.
+            </p>
+            <button class="featured__arrow" data-page="servicios">
+              EXPLORAR <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+
+          <div class="featured__card">
+            <div class="featured__icon">
+              <span class="material-symbols-outlined">auto_awesome</span>
+            </div>
+            <h3 class="featured__card-title">Tecnología Láser</h3>
+            <p class="featured__card-body">
+              Equipamiento de última generación para rejuvenecimiento, manchas y remoción de vello.
+            </p>
+            <button class="featured__arrow" data-page="servicios">
+              CONOCER MÁS <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="philosophy">
+      <div class="philosophy__inner">
+        <div class="philosophy__img-wrap">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEjtg6PKYlkueQqu0tgDR4j_krheMRG_Y4p7ZLNorsVyPyvnYf8WwQ8HJc4winwX5eIcfS9-xoDghOgoiXEusABUNV31oMCSmASP_MDyhWGetXp7uR9SyA2P6uvnVP2cXouqeYwKS5nZQDx5FP0nrHOjcAAxp081Qw_Arhx5wro6rr70vzIurt8IfD9hHGmEi91knezY59nilzgq48WHqCoHmNOnp9FhKKydZcqvDi9QQfdR4FmLEgFEc6XYK7oE3mN9BUYLpX3QV-"
+            alt="Detalle de suero de skincare premium sobre superficie neutra"
+          />
+        </div>
+        <div class="philosophy__content">
+          <h2>Nuestra Filosofía</h2>
+          <blockquote>
+            <p class="philosophy__quote">
+              "Mi enfoque combina el rigor científico de la dermatología con una visión artística
+              de la estética. No buscamos transformar rostros, sino devolverles la vitalidad y
+              confianza que el tiempo o el estrés pueden haber opacado."
+            </p>
+            <cite class="philosophy__cite">Dra. Cynthia González — Directora Médica</cite>
+          </blockquote>
+          <div class="philosophy__stats">
+            <div>
+              <p class="philosophy__stat-number">12+</p>
+              <p class="philosophy__stat-label">Años de Experiencia</p>
+            </div>
+            <div>
+              <p class="philosophy__stat-number">5.000+</p>
+              <p class="philosophy__stat-label">Pacientes Satisfechos</p>
+            </div>
+            <div>
+              <p class="philosophy__stat-number">98%</p>
+              <p class="philosophy__stat-label">Satisfacción</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-section__inner">
+        <div class="cta-section__card">
+          <h2>Comienza tu transformación</h2>
+          <p>
+            Agenda una consulta de evaluación personalizada para diseñar el plan de
+            tratamiento que mejor se adapte a tus necesidades.
+          </p>
+          <button class="btn btn--primary" data-cta="turnos">
+            Reservar Turno Online
+          </button>
+          <p class="cta-section__note">
+            <span class="material-symbols-outlined">schedule</span>
+            Disponibilidad inmediata para esta semana
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand">Dra. Cynthia González</div>
+          <p class="footer__desc">
+            Medicina estética y dermatología de alta gama. Resultados naturales bajo supervisión médica experta.
+          </p>
+          <div class="footer__icons">
+            <span class="material-symbols-outlined" title="Instagram">share</span>
+            <span class="material-symbols-outlined" title="Email">photo_camera</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Consulta</h4>
+          <ul class="footer__links">
+            <li><a data-page="servicios">Tratamientos</a></li>
+            <li><a href="#">Preguntas Frecuentes</a></li>
+            <li><a href="#">Testimonios</a></li>
+            <li><a href="#">Prensa</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Legal</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Términos de Servicio</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Ubicación</h4>
+          <p class="footer__info">
+            Av. del Libertador 1500, Recoleta<br />
+            Buenos Aires, Argentina<br /><br />
+            +54 11 4567-8900<br />
+            contacto@dracynthiagonzalez.com
+          </p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        © 2024 Dra. Cynthia González. Medicina Estética y Dermatología. Buenos Aires, Argentina.
+      </div>
+    </footer>
+
+  </div><!-- /page inicio -->
+
+
+  <!-- ========================================================
+       PAGE: SERVICIOS
+  ======================================================== -->
+  <div class="page" data-page-id="servicios">
+
+    <section class="services-hero">
+      <div class="services-hero__inner">
+        <span class="services-hero__eyebrow">Nuestros Tratamientos</span>
+        <h1 class="services-hero__title">Medicina Estética de Vanguardia</h1>
+        <p class="services-hero__subtitle">
+          Descubrí nuestra selección curada de procedimientos diseñados para realzar
+          tu belleza natural con precisión clínica y resultados excepcionales.
+        </p>
+      </div>
+    </section>
+
+    <section class="services-grid">
+      <div class="services-grid__inner">
+
+        <article class="service-card">
+          <div class="service-card__img-wrap">
+            <img class="service-card__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4nripwjLuaI08q7Vs2EieRem68rzbdQcfLrRdFeRTUndNKb9PnX8o6uV54SXncOgb5pH3CCBL3YQkLqR7o501f80_KX-732JiQGUOzo1y7I6vP3EeVp9EegSFMmaRSktpQjEV9biCfPJKiwpcm8PoFMXTAUbOCRIyYdmCfRAIJNE0fIi4lt6ZK4kJ_or8AtoNVAZFDud3CfnqbrTXnD-vutdi-BWXjKE7j4xGnJIn58UMtjd5uL6mk890x1A4x4JUenarSonZcT0l" alt="Plasma Rico en Plaquetas" />
+            <div class="service-card__overlay"></div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Plasma Rico en Plaquetas</h3>
+            <p class="service-card__desc">Bioestimulación cutánea que utiliza tus propios factores de crecimiento para regenerar la piel y aportar luminosidad natural.</p>
+            <div class="service-card__footer">
+              <span class="service-card__tag">Facial y Capilar</span>
+              <button class="service-card__link" data-cta="turnos">Consultar <span class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__img-wrap">
+            <img class="service-card__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqSnoodg7xm_q9zYWyFS9V8ILhgMwn90hDS7BJnRvsmcPom7IWqznfpoVtS-TsVtXqZtNV5UmBZi-LtXzrO7v55KIS6P5A34vcDHksrwKw-9qptQdtWpOgIJw-d532Lo0xtTToIDBKYs72vxXbSXRVqka9f4eIBfhO4-9BO5zlpT-KdC3POasbFqGGX4LQE2WXqHPc5E4bFkxHzehdTgGQ8xT_wt3flGfF_5CdVDwGWYi-uoh3EaZpBXalgAU040oBnZE13sWMnx1x" alt="Toxina Botulínica" />
+            <div class="service-card__overlay"></div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Toxina Botulínica</h3>
+            <p class="service-card__desc">Relajación precisa de los músculos faciales para suavizar líneas de expresión y prevenir arrugas profundas con resultados naturales.</p>
+            <div class="service-card__footer">
+              <span class="service-card__tag">Rejuvenecimiento</span>
+              <button class="service-card__link" data-cta="turnos">Consultar <span class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__img-wrap">
+            <img class="service-card__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw79yEw-BpomnOQQLOqKgHxlPKF_lPT53_vf-1k_3pyCdX8__lZMiSLcOCLidVqjcIabGwDebmzUKkF9QesURImruEPEudjfAIVjXqOP0LfRwmVsOdw8WDZJZtsBAVrH3gfFA7-DKKcDVq4uDctJODq_0EuSVniCkJLQirmoZy-liHO8pRiolmNp8a-KGp4e3ZdzEw55pZpZtuZF5fjQkuIWfX4a4EWsKWtg_VR-LymxoRhrqEGaAzzVRyWqPf7RG2tfRSijkE_iJF" alt="Peelings Médicos" />
+            <div class="service-card__overlay"></div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Peelings Médicos</h3>
+            <p class="service-card__desc">Renovación celular profunda para tratar manchas, acné y textura irregular de la piel mediante ácidos de grado médico.</p>
+            <div class="service-card__footer">
+              <span class="service-card__tag">Textura y Tono</span>
+              <button class="service-card__link" data-cta="turnos">Consultar <span class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__img-wrap">
+            <img class="service-card__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEOEdOwTHiXHGqc5rxa3F18UJE1DnoW1OVLdiXY7xZnhavwPqOOYcGYaZ5qRtdcQ5F2oODivxs3RReX_M7J0NkHOt1tLqlSyg2Iz1oREjBer38ThvMEfut4ZzvTcCtKVsa6Vj9fVd4eFlRW59m5AtgnKEik69u28w17sUqp-L0zHWbZoyH_ipPUbzid9PlG22ZORUplgsK3UdYSvuH-jIoB33VvLU8ROZzkUALH2YIep8q_3Gri056Yy0xMAauIKdJwAdISJhxA36J" alt="Mesoterapia Facial" />
+            <div class="service-card__overlay"></div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Mesoterapia Facial</h3>
+            <p class="service-card__desc">Microinyecciones de vitaminas y ácido hialurónico para una hidratación profunda y revitalización cutánea inmediata.</p>
+            <div class="service-card__footer">
+              <span class="service-card__tag">Hidratación</span>
+              <button class="service-card__link" data-cta="turnos">Consultar <span class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__img-wrap">
+            <img class="service-card__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZrfm_nTXXWya4B8X-SB4a9kvszGwQKJPCUErC2anqyOxfEilcieWDXqdHXUaCWzi0QNiLU8gwlvtEetLoL60uvuOjz78eP06p2FBxV89dWbIHMkSKhFAPeN_cNzX6skE2lUVzo-ihZ8q9Xa_aiuVbBk8ZNTqxiQtj0bQQxpRzbjyPVl4DkU46gPRZg1j_8fRD9A3v76kvw1xjNvnKQPI-8mX4o-bliYDQiiupeF1xXmlVDyNh8V4uhhdZZZ0EtQDzLNweF-ACDchw" alt="Luz Pulsada Intensa" />
+            <div class="service-card__overlay"></div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Luz Pulsada Intensa</h3>
+            <p class="service-card__desc">Tecnología lumínica avanzada para eliminar manchas solares, rojeces vasculares y mejorar la calidad global del cutis.</p>
+            <div class="service-card__footer">
+              <span class="service-card__tag">Tecnología</span>
+              <button class="service-card__link" data-cta="turnos">Consultar <span class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-card__img-wrap">
+            <img class="service-card__img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqOEUlgo_S4WcyAmv_WJRx9Z9W8FcfKOYZWL2x0JInpNnnke8NPisgoWGQm5WPjSAYD1vuTSEUue_35zpEI2NVkQSffZI2W5HGFJYarcI2oq9oEWTEmxA3gZ3JLnASaL60WC5wc6k6ig2SG3fZX088SRjej6udx1BM_uiUmMniudC3AVogLHoEmgUYCIYuz7WRo_ae0obYF5Dk5tp5awtlkDKE5SVlSu08VbreJST8thZBkwwCqscT751wtyDoMvGw8aL1SHOECfGp" alt="Ácido Hialurónico" />
+            <div class="service-card__overlay"></div>
+          </div>
+          <div class="service-card__body">
+            <h3 class="service-card__title">Ácido Hialurónico</h3>
+            <p class="service-card__desc">Reposición de volúmenes perdidos, perfilado de labios y armonización facial completa con resultados completamente naturales.</p>
+            <div class="service-card__footer">
+              <span class="service-card__tag">Volumen</span>
+              <button class="service-card__link" data-cta="turnos">Consultar <span class="material-symbols-outlined">arrow_forward</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Services CTA -->
+    <section class="services-cta">
+      <div class="services-cta__inner">
+        <div class="services-cta__card">
+          <h2>¿No estás seguro de qué tratamiento necesitas?</h2>
+          <p>Reservá una consulta de diagnóstico integral. Evaluaremos tu piel y diseñaremos un plan de tratamiento personalizado y a medida.</p>
+          <div class="services-cta__actions">
+            <button class="btn btn--primary" data-cta="turnos">Programar Diagnóstico</button>
+            <button class="btn btn--ghost" data-page="contacto">Ver Preguntas Frecuentes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand">Dra. Cynthia González</div>
+          <p class="footer__desc">Comprometida con la excelencia en medicina estética y dermatología.</p>
+          <div class="footer__icons">
+            <span class="material-symbols-outlined">share</span>
+            <span class="material-symbols-outlined">mail</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Servicios</h4>
+          <ul class="footer__links">
+            <li><a data-page="servicios">Tratamientos</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Legal</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Términos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Contacto</h4>
+          <p class="footer__info">Av. del Libertador 1500<br/>Buenos Aires, Argentina<br/>+54 11 4567-8900</p>
+        </div>
+      </div>
+      <div class="footer__bottom">© 2024 Dra. Cynthia González. Medicina Estética y Dermatología.</div>
+    </footer>
+
+  </div><!-- /page servicios -->
+
+
+  <!-- ========================================================
+       PAGE: SOBRE MÍ
+  ======================================================== -->
+  <div class="page" data-page-id="sobre-mi">
+
+    <section class="about-hero">
+      <div class="about-hero__inner">
+        <div class="about-hero__img-wrap">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOsgYgwF6Wm2S3-7aYRtNTlWPer0GN7KywAUKSNbcgtiow-MGVWMet9AkmL27PKQAxlIDP_8Z9STYP_BYzN1MendewfRMsY16WrPQVdmvLkMMk7VlVt4jpxcXwIVX8txwHTD3Dioo2f4IfCVVPTwj7ur1Yb8dyU2ZlL0ZKU73QNqo54NlRua0BrJwfS1KbVZhAljgVV_aNLUrcIyDiNFysIiwBiv0xPqSILjA3YachnvkuMo1aTtmLiMiNN1OhdJT_XNA1SR5wInRc"
+            alt="Dra. Cynthia González — Médica Estética"
+          />
+          <div class="about-hero__quote-badge">
+            <p>"La belleza es el reflejo de una piel saludable y un alma en equilibrio."</p>
+          </div>
+        </div>
+
+        <div class="about-hero__content">
+          <span class="about-hero__eyebrow">Sobre Mí</span>
+          <h1 class="about-hero__name">Dra. Cynthia González</h1>
+          <div class="about-hero__bio">
+            <p>
+              Mi enfoque en la medicina estética trasciende la superficie. Creo firmemente que
+              cada tratamiento debe ser una extensión del cuidado integral de la salud, respetando
+              siempre la armonía natural de cada paciente.
+            </p>
+            <p>
+              Con más de 12 años de trayectoria, combino el rigor científico de la dermatología
+              con una sensibilidad artística única, obteniendo resultados que potencian la belleza
+              natural sin perder autenticidad.
+            </p>
+            <p>
+              Formada en las mejores instituciones de Latinoamérica y Europa, mi compromiso es
+              ofrecer a cada paciente un espacio de escucha, confianza y excelencia médica.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria Académica -->
+    <section class="about-trayectoria">
+      <div class="about-trayectoria__inner">
+        <div class="about-trayectoria__header">
+          <span>Formación</span>
+          <h2>Trayectoria Académica</h2>
+        </div>
+        <div class="about-trayectoria__grid">
+          <div class="about-trayectoria__item">
+            <p class="about-trayectoria__item-year">2016 – 2018</p>
+            <h3>Maestría en Medicina Estética</h3>
+            <p>Universidad Complutense de Madrid. Especialización en rejuvenecimiento facial avanzado y bioestimuladores.</p>
+          </div>
+          <div class="about-trayectoria__item">
+            <p class="about-trayectoria__item-year">2012 – 2015</p>
+            <h3>Posgrado en Dermatología Clínica</h3>
+            <p>Instituto Nacional de Dermatología. Enfoque en patologías cutáneas y diagnóstico por imagen avanzado.</p>
+          </div>
+          <div class="about-trayectoria__item">
+            <p class="about-trayectoria__item-year">2005 – 2012</p>
+            <h3>Médico Cirujano</h3>
+            <p>Facultad de Medicina, UNAM. Graduación con honores y mención especial en investigación clínica.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filosofía -->
+    <section class="about-filosofia">
+      <div class="about-filosofia__inner">
+        <div class="about-filosofia__main">
+          <h2>Un Enfoque Humano y Ético</h2>
+          <p>
+            Entiendo la medicina estética no como una serie de procedimientos aislados, sino como
+            un acompañamiento vital. Cada paciente recibe una evaluación exhaustiva y un plan
+            personalizado que respeta su fisionomía y su historia personal.
+            La honestidad clínica es mi pilar fundamental: si un tratamiento no es adecuado para
+            vos, te lo digo con total transparencia.
+          </p>
+        </div>
+        <div class="about-filosofia__pillars">
+          <div class="about-filosofia__pillar">
+            <h3>Cuidado Integral</h3>
+            <p>Priorizamos la salud de la barrera cutánea antes de cualquier intervención correctiva.</p>
+          </div>
+          <div class="about-filosofia__pillar">
+            <h3>Resultados Naturales</h3>
+            <p>Buscamos el "look descansado", evitando sobrefillados y expresiones congeladas.</p>
+          </div>
+          <div class="about-filosofia__pillar">
+            <h3>Tecnología Segura</h3>
+            <p>Uso exclusivo de tecnologías aprobadas internacionalmente para garantizar tu seguridad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+      <div class="about-cta__inner">
+        <div class="about-cta__card">
+          <h2>¿Deseás una evaluación profesional?</h2>
+          <p>
+            Agendá una consulta inicial para diseñar juntos el plan de tratamiento
+            que mejor se adapte a tus necesidades y objetivos.
+          </p>
+          <div class="about-cta__actions">
+            <button class="btn btn--white" data-cta="turnos">Agendar Turno Online</button>
+            <button class="btn" style="color: var(--color-on-primary); border: 1px solid rgba(255,255,255,0.4); background: transparent;" data-page="contacto">
+              Contactar por WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand">Dra. Cynthia González</div>
+          <p class="footer__desc">Excelencia en medicina estética y cuidado de la piel en Buenos Aires.</p>
+          <div class="footer__icons">
+            <span class="material-symbols-outlined">share</span>
+            <span class="material-symbols-outlined">mail</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Secciones</h4>
+          <ul class="footer__links">
+            <li><a data-page="servicios">Tratamientos</a></li>
+            <li><a data-page="turnos">Agenda un Turno</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Legal</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Términos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Consultorio</h4>
+          <p class="footer__info">Av. del Libertador 1500<br/>Recoleta, Buenos Aires<br/>+54 11 4567-8900</p>
+        </div>
+      </div>
+      <div class="footer__bottom">© 2024 Dra. Cynthia González. Medicina Estética y Dermatología.</div>
+    </footer>
+
+  </div><!-- /page sobre-mi -->
+
+
+  <!-- ========================================================
+       PAGE: TURNOS
+  ======================================================== -->
+  <div class="page" data-page-id="turnos">
+
+    <section class="appointment-hero">
+      <div class="appointment-hero__inner">
+        <span class="appointment-hero__eyebrow">Reservá tu Consulta</span>
+        <h1 class="appointment-hero__title">Solicitud de Turno</h1>
+        <p class="appointment-hero__subtitle">
+          Completá el formulario para solicitar tu turno. Nos comunicaremos dentro de las 24 horas
+          para confirmar disponibilidad y enviar las indicaciones previas.
+        </p>
+      </div>
+    </section>
+
+    <section class="appointment-main">
+      <div class="appointment-main__inner">
+
+        <!-- Form -->
+        <div>
+          <div class="appointment-form">
+            <h2>Datos del Turno</h2>
+            <p class="instructions">
+              <span class="material-symbols-outlined" style="font-size:18px;vertical-align:middle;margin-right:6px;">info</span>
+              Completá todos los campos. Te confirmaremos el turno por email o WhatsApp en menos de 24 horas hábiles.
+            </p>
+
+            <form id="appointment-form" novalidate>
+              <input type="hidden" id="appt-date" name="fecha" />
+              <input type="hidden" id="appt-time" name="hora" />
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="appt-name">Nombre completo</label>
+                  <input type="text" id="appt-name" name="nombre" placeholder="Ej. María García" required />
+                </div>
+                <div class="form-group">
+                  <label for="appt-email">Email</label>
+                  <input type="email" id="appt-email" name="email" placeholder="maria@ejemplo.com" required />
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="appt-phone">Teléfono / WhatsApp</label>
+                  <input type="tel" id="appt-phone" name="telefono" placeholder="+54 9 11 0000-0000" required />
+                </div>
+                <div class="form-group">
+                  <label for="appt-service">Tratamiento de interés</label>
+                  <div class="select-wrap">
+                    <select id="appt-service" name="servicio" required>
+                      <option value="">Seleccioná un tratamiento…</option>
+                      <option>Plasma Rico en Plaquetas (PRP)</option>
+                      <option>Toxina Botulínica</option>
+                      <option>Peelings Médicos</option>
+                      <option>Mesoterapia Facial</option>
+                      <option>Luz Pulsada Intensa (IPL)</option>
+                      <option>Ácido Hialurónico</option>
+                      <option>Consulta General de Piel</option>
+                      <option>Otro / No sé qué tratamiento necesito</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="appt-notes">Comentarios adicionales (opcional)</label>
+                <textarea id="appt-notes" name="comentarios" placeholder="Contanos brevemente qué te preocupa o qué resultado buscás…"></textarea>
+              </div>
+
+              <!-- Calendar widget -->
+              <div class="form-group">
+                <label>Seleccioná una fecha y horario preferido</label>
+                <div id="calendar-widget" style="background: var(--color-surface-container-low); padding: 20px; border-radius: 12px; margin-top: 8px;"></div>
+              </div>
+
+              <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center; padding: 18px;">
+                <span class="material-symbols-outlined">send</span>
+                Solicitar Turno
+              </button>
+            </form>
+
+            <div class="form-success" id="appointment-success">
+              <span class="material-symbols-outlined">check_circle</span>
+              <p><strong>¡Solicitud recibida!</strong><br />Te contactaremos en menos de 24 horas para confirmar tu turno.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="appointment-sidebar">
+
+          <div class="appointment-info-card">
+            <div class="appointment-info-card__item">
+              <div class="appointment-info-card__icon">
+                <span class="material-symbols-outlined">phone</span>
+              </div>
+              <div class="appointment-info-card__text">
+                <h4>WhatsApp & Llamadas</h4>
+                <p>+54 9 11 1234-5678</p>
+                <span>Lunes a Viernes, 9:00 – 19:00</span>
+              </div>
+            </div>
+            <div class="appointment-info-card__item">
+              <div class="appointment-info-card__icon">
+                <span class="material-symbols-outlined">mail</span>
+              </div>
+              <div class="appointment-info-card__text">
+                <h4>Email</h4>
+                <p>turnos@dracynthiagonzalez.com</p>
+                <span>Respondemos en menos de 24 horas</span>
+              </div>
+            </div>
+            <div class="appointment-info-card__item">
+              <div class="appointment-info-card__icon">
+                <span class="material-symbols-outlined">location_on</span>
+              </div>
+              <div class="appointment-info-card__text">
+                <h4>Ubicación</h4>
+                <p>Av. del Libertador 1500, Recoleta</p>
+                <span>Buenos Aires, Argentina</span>
+              </div>
+            </div>
+            <div class="appointment-info-card__item">
+              <div class="appointment-info-card__icon">
+                <span class="material-symbols-outlined">schedule</span>
+              </div>
+              <div class="appointment-info-card__text">
+                <h4>Horario de Atención</h4>
+                <p>Lunes a Viernes: 9:00 – 19:00</p>
+                <span>Sábados: 9:00 – 13:00 (previa coordinación)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="appointment-info-card" style="background: var(--color-secondary-container); border-color: transparent;">
+            <p style="font-family: var(--font-serif); font-size:14px; color: var(--color-on-surface); padding: 8px; line-height: 1.7;">
+              <strong>Antes de tu consulta:</strong> No es necesaria preparación especial para la primera consulta de evaluación. Si es un tratamiento específico, recibirás las indicaciones previas por email.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="appointment-features">
+      <div class="appointment-features__inner">
+        <div class="appointment-features__item">
+          <span class="material-symbols-outlined">verified</span>
+          <h3>Excelencia Médica</h3>
+          <p>12+ años de experiencia con más de 5.000 pacientes satisfechos en medicina estética y dermatología.</p>
+        </div>
+        <div class="appointment-features__item">
+          <span class="material-symbols-outlined">favorite</span>
+          <h3>Bienestar Integral</h3>
+          <p>Cada tratamiento es diseñado de forma personalizada para respetar tu armonía y naturalidad.</p>
+        </div>
+        <div class="appointment-features__item">
+          <span class="material-symbols-outlined">support_agent</span>
+          <h3>Atención Única</h3>
+          <p>Acompañamiento antes, durante y después de cada procedimiento para garantizar los mejores resultados.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand">Dra. Cynthia González</div>
+          <p class="footer__desc">Medicina estética y dermatología de alta gama en Buenos Aires.</p>
+          <div class="footer__icons">
+            <span class="material-symbols-outlined">share</span>
+            <span class="material-symbols-outlined">mail</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Servicios</h4>
+          <ul class="footer__links">
+            <li><a data-page="servicios">Tratamientos</a></li>
+            <li><a data-page="sobre-mi">Sobre la Dra.</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Legal</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Términos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Consultorio</h4>
+          <p class="footer__info">Av. del Libertador 1500<br/>Recoleta, Buenos Aires<br/>+54 11 4567-8900</p>
+        </div>
+      </div>
+      <div class="footer__bottom">© 2024 Dra. Cynthia González. Medicina Estética y Dermatología.</div>
+    </footer>
+
+  </div><!-- /page turnos -->
+
+
+  <!-- ========================================================
+       PAGE: CONTACTO
+  ======================================================== -->
+  <div class="page" data-page-id="contacto">
+
+    <section class="contact-main">
+      <div class="contact-main__inner">
+
+        <!-- Info -->
+        <div class="contact-info">
+          <h1 class="contact-info__title">Tu camino hacia una piel radiante comienza aquí</h1>
+          <p class="contact-info__subtitle">
+            Agenda una consulta personalizada o resolvé tus dudas sobre nuestros
+            tratamientos dermatológicos y de estética avanzada.
+          </p>
+
+          <div class="contact-info__items">
+            <div class="contact-info__item">
+              <h4>WhatsApp &amp; Llamadas</h4>
+              <p class="main">+54 9 11 1234-5678</p>
+              <p class="sub">Lunes a Viernes, 9:00 – 19:00</p>
+            </div>
+            <div class="contact-info__item">
+              <h4>Email</h4>
+              <p class="main">contacto@dracynthiagonzalez.com</p>
+              <p class="sub">Respondemos en menos de 24 horas</p>
+            </div>
+            <div class="contact-info__item">
+              <h4>Ubicación</h4>
+              <p class="main">Av. del Libertador 1500, Recoleta</p>
+              <p class="sub">Buenos Aires, Argentina</p>
+            </div>
+            <div class="contact-info__item">
+              <h4>Horario de Atención</h4>
+              <p class="main">Lunes a Viernes: 9:00 – 19:00 hs</p>
+              <p class="sub">Sábados: 9:00 – 13:00 hs (con coordinación previa)</p>
+            </div>
+          </div>
+
+          <div class="contact-info__social">
+            <h3>Seguinos en redes</h3>
+            <div class="contact-info__social-links">
+              <a href="#" aria-label="Instagram" title="Instagram">
+                <span class="material-symbols-outlined">photo_camera</span>
+              </a>
+              <a href="#" aria-label="Facebook" title="Facebook">
+                <span class="material-symbols-outlined">share</span>
+              </a>
+              <a href="#" aria-label="WhatsApp" title="WhatsApp">
+                <span class="material-symbols-outlined">chat</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-wrap">
+          <h2>Envíanos un mensaje</h2>
+
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="ct-name">Nombre completo</label>
+              <input type="text" id="ct-name" name="nombre" placeholder="Ej: María García" required />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ct-email">Email</label>
+                <input type="email" id="ct-email" name="email" placeholder="maria@ejemplo.com" required />
+              </div>
+              <div class="form-group">
+                <label for="ct-phone">Teléfono</label>
+                <input type="tel" id="ct-phone" name="telefono" placeholder="+54 11 ..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ct-service">Motivo de consulta</label>
+              <div class="select-wrap">
+                <select id="ct-service" name="motivo" required>
+                  <option value="">Seleccioná una opción…</option>
+                  <option>Consulta sobre un tratamiento</option>
+                  <option>Agendar un turno</option>
+                  <option>Preguntas sobre precios</option>
+                  <option>Información general</option>
+                  <option>Otro</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ct-message">Tu mensaje</label>
+              <textarea id="ct-message" name="mensaje" placeholder="Contanos en qué podemos ayudarte…" style="min-height: 120px;"></textarea>
+            </div>
+
+            <div class="privacy-check">
+              <input type="checkbox" id="privacy" name="privacidad" required />
+              <label for="privacy">
+                Acepto la <a href="#">Política de Privacidad</a> y el tratamiento de mis datos personales para ser contactada.
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width:100%; justify-content:center;">
+              <span class="material-symbols-outlined">send</span>
+              Enviar Mensaje
+            </button>
+          </form>
+
+          <div class="form-success" id="contact-success">
+            <span class="material-symbols-outlined">check_circle</span>
+            <p><strong>¡Mensaje enviado!</strong><br />Te responderemos en menos de 24 horas.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section class="contact-map">
+      <div class="contact-map__inner">
+        <div class="contact-map__wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168878895813!2d-58.39357!3d-34.57577!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcca7fcaa38e4d%3A0x2d7e6d46e10e48!2sAv.%20del%20Libertador%201500%2C%20Recoleta%2C%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1680000000000"
+            title="Ubicación del consultorio"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+      <div class="contact-map__caption">
+        <p>Nuestro consultorio está diseñado para ofrecerte la máxima comodidad y discreción en pleno corazón de Recoleta.</p>
+      </div>
+    </section>
+
+    <!-- FAQ CTA -->
+    <section class="contact-faq">
+      <div class="contact-faq__inner">
+        <h2>¿Tenés alguna duda rápida?</h2>
+        <p>Revisá nuestra sección de preguntas frecuentes donde explicamos los procesos de agenda, formas de pago y preparativos previos a los tratamientos.</p>
+        <button class="btn btn--primary" data-cta="turnos">
+          Agendar una Consulta
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__brand">Dra. Cynthia González</div>
+          <p class="footer__desc">Medicina estética y dermatología de alta gama. Recoleta, Buenos Aires.</p>
+          <div class="footer__icons">
+            <span class="material-symbols-outlined">share</span>
+            <span class="material-symbols-outlined">mail</span>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Secciones</h4>
+          <ul class="footer__links">
+            <li><a data-page="inicio">Inicio</a></li>
+            <li><a data-page="servicios">Servicios</a></li>
+            <li><a data-page="sobre-mi">Sobre Mí</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Legal</h4>
+          <ul class="footer__links">
+            <li><a href="#">Privacidad</a></li>
+            <li><a href="#">Términos</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__col-title">Consultorio</h4>
+          <p class="footer__info">Av. del Libertador 1500<br/>Recoleta, Buenos Aires<br/>+54 11 4567-8900<br/>contacto@dracynthiagonzalez.com</p>
+        </div>
+      </div>
+      <div class="footer__bottom">© 2024 Dra. Cynthia González. Medicina Estética y Dermatología.</div>
+    </footer>
+
+  </div><!-- /page contacto -->
+
+
+  <!-- Script -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
